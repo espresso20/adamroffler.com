@@ -69,8 +69,8 @@ def scrape():
 
     cs = section(s, "certifications")
     certs = []
-    f = re.search(r'<a class="cert-feature".*?</a>', cs, re.S)
-    if f:
+    # featured badges: <a> when they link to Credly, <div> when they don't (yet)
+    for f in re.finditer(r'<(a|div) class="cert-feature".*?</\1>', cs, re.S):
         spans = re.findall(r"<span>(.*?)</span>", f.group(0), re.S)
         certs.append((txt(re.search(r"<strong>(.*?)</strong>", f.group(0), re.S).group(1)),
                       txt(spans[0]) if spans else ""))
